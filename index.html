@@ -1,1 +1,231 @@
-helllo wedding
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3ed">
+  <meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của chúng tôi.">
+  <title>Thiệp cưới | Hoàng Kiên & Ngọc Diệp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbf8f3;
+      --cream: #f2e9df;
+      --ink: #433b35;
+      --muted: #82766d;
+      --rose: #a66e68;
+      --line: #dfd2c6;
+      --white: #fffdfa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+    }
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      padding: 56px 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 10% 15%, rgba(191,151,133,.18), transparent 32%),
+        radial-gradient(ellipse at 90% 85%, rgba(166,110,104,.13), transparent 30%),
+        var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: "✿";
+      position: absolute;
+      color: rgba(166,110,104,.22);
+      font-size: clamp(100px, 20vw, 230px);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero::before { top: 4%; left: -2%; transform: rotate(-25deg); }
+    .hero::after { bottom: 2%; right: -2%; transform: rotate(25deg); }
+    .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font-size: .72rem;
+      color: var(--rose);
+      font-weight: 700;
+    }
+    h1, h2, .names, .date-big { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+    h1 { font-size: clamp(2.8rem, 8vw, 6.3rem); line-height: 1.08; margin: 22px 0; }
+    .amp { color: var(--rose); font-style: italic; }
+    .hero-sub { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+    .rule { width: 76px; height: 1px; background: var(--rose); margin: 26px auto; }
+    .date-big { font-size: clamp(1.3rem, 4vw, 2rem); letter-spacing: .12em; color: var(--rose); }
+    .button {
+      display: inline-block; margin-top: 22px; padding: 12px 24px;
+      border: 1px solid var(--rose); border-radius: 2px;
+      color: var(--rose); text-decoration: none; letter-spacing: .08em;
+      text-transform: uppercase; font-size: .75rem; font-weight: 700;
+      transition: .2s ease;
+    }
+    .button:hover { background: var(--rose); color: white; }
+    section { padding: 76px 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .center { text-align: center; }
+    h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin: 12px 0 18px; }
+    .intro { color: var(--muted); max-width: 620px; margin: 0 auto; }
+    .details { background: var(--cream); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 38px; }
+    .detail-card {
+      background: rgba(255,253,250,.78); padding: 30px 22px;
+      border: 1px solid rgba(166,110,104,.18); text-align: center;
+    }
+    .detail-icon { font-size: 1.6rem; color: var(--rose); }
+    .detail-card h3 { font-size: .76rem; text-transform: uppercase; letter-spacing: .16em; color: var(--rose); margin: 12px 0; }
+    .detail-card p { margin: 5px 0; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    .date-panel {
+      margin: 40px auto 0; max-width: 540px; padding: 30px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px;
+    }
+    .date-panel .num { font: 500 clamp(3rem, 10vw, 5rem)/1 "Playfair Display", Georgia, serif; color: var(--rose); }
+    .date-panel .month { letter-spacing: .18em; text-transform: uppercase; font-size: .75rem; }
+    .date-panel .weekday { font-size: .8rem; color: var(--muted); }
+    .countdown { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
+    .count-item { min-width: 66px; }
+    .count-item strong { display: block; font: 500 1.8rem "Playfair Display", Georgia, serif; color: var(--rose); }
+    .count-item span { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .location-box { margin-top: 35px; padding: 30px; border: 1px solid var(--line); background: var(--white); }
+    .location-box p { margin: 7px 0; }
+    .map-link { color: var(--rose); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .message { background: #f6f0e9; }
+    .message blockquote {
+      max-width: 650px; margin: 28px auto 0; font: italic 1.35rem/1.7 "Playfair Display", Georgia, serif;
+      color: #66574e;
+    }
+    footer { padding: 38px 20px; text-align: center; color: var(--muted); font-size: .8rem; }
+    @media (max-width: 620px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 86vh; }
+      section { padding: 58px 18px; }
+      .date-panel { gap: 10px; padding: 24px 8px; }
+      .countdown { gap: 8px; }
+      .count-item { min-width: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Save the date · Trân trọng kính mời</div>
+      <h1>Hoàng Kiên <span class="amp">&</span><br>Ngọc Diệp</h1>
+      <div class="rule"></div>
+      <p class="hero-sub">Hai chúng mình rất vui được chia sẻ khoảnh khắc đặc biệt này cùng gia đình và những người thân yêu.</p>
+      <div class="date-big">[NGÀY] · [THÁNG] · 2027</div>
+      <a class="button" href="#invitation">Xem thiệp mời</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="invitation">
+      <div class="container center">
+        <div class="eyebrow">Our wedding day</div>
+        <h2>Trân trọng kính mời</h2>
+        <p class="intro">[Tên khách mời / Quý khách] đến chung vui và chứng kiến ngày hạnh phúc của chúng mình. Sự hiện diện của bạn là niềm vui và vinh dự lớn đối với gia đình hai bên.</p>
+        <div class="date-panel">
+          <div>
+            <div class="weekday">[THỨ]</div>
+            <div class="num">[DD]</div>
+            <div class="month">[THÁNG]</div>
+          </div>
+          <div style="font: 2rem 'Playfair Display',serif;color:var(--rose)">♥</div>
+          <div>
+            <div class="weekday">THỜI GIAN</div>
+            <div class="num" style="font-size:clamp(2rem,7vw,3.3rem)">[HH:MM]</div>
+            <div class="month">[BUỔI]</div>
+          </div>
+        </div>
+        <div class="countdown" aria-label="Đếm ngược đến ngày cưới">
+          <div class="count-item"><strong id="days">--</strong><span>Ngày</span></div>
+          <div class="count-item"><strong id="hours">--</strong><span>Giờ</span></div>
+          <div class="count-item"><strong id="minutes">--</strong><span>Phút</span></div>
+          <div class="count-item"><strong id="seconds">--</strong><span>Giây</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="container center">
+        <div class="eyebrow">The celebration</div>
+        <h2>Thông tin buổi lễ</h2>
+        <p class="intro">Rất mong bạn sắp xếp thời gian đến chung vui cùng chúng mình.</p>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <div class="detail-icon">♡</div>
+            <h3>Nhà trai</h3>
+            <p><strong>Ông [Tên bố chú rể] & Bà [Tên mẹ chú rể]</strong></p>
+            <p class="muted">[Địa chỉ nhà trai]</p>
+          </article>
+          <article class="detail-card">
+            <div class="detail-icon">♡</div>
+            <h3>Nhà gái</h3>
+            <p><strong>Ông [Tên bố cô dâu] & Bà [Tên mẹ cô dâu]</strong></p>
+            <p class="muted">[Địa chỉ nhà gái]</p>
+          </article>
+        </div>
+        <div class="location-box">
+          <div class="eyebrow">Wedding venue</div>
+          <h2 style="font-size:2rem">[Tên nhà hàng / địa điểm]</h2>
+          <p>[Địa chỉ đầy đủ nơi tổ chức tiệc cưới]</p>
+          <p class="muted">Thời gian đón khách: [HH:MM] · [Ngày cưới]</p>
+          <a class="map-link" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem bản đồ & chỉ đường ↗</a>
+          <p class="muted" style="margin-top:18px">Hãy thay đường dẫn Google Maps ở trên bằng vị trí tổ chức tiệc cưới của bạn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="message">
+      <div class="container center">
+        <div class="eyebrow">With love</div>
+        <h2>Một ngày thật đặc biệt</h2>
+        <blockquote>“Hạnh phúc không chỉ là tìm thấy một người để yêu thương, mà còn là được cùng nhau đi qua những tháng ngày bình dị.”</blockquote>
+        <div class="rule"></div>
+        <p class="muted">Cảm ơn bạn đã là một phần trong hành trình của chúng mình.</p>
+        <h2 class="names" style="color:var(--rose);font-size:2.2rem">Hoàng Kiên & Ngọc Diệp</h2>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with love · Hoàng Kiên & Ngọc Diệp · 2027
+  </footer>
+
+  <script>
+    // Sửa ngày giờ bên dưới theo ngày cưới: năm, tháng (0-11), ngày, giờ, phút.
+    // Ví dụ: new Date(2027, 2, 20, 11, 0) = 20/03/2027 lúc 11:00.
+    const weddingDate = new Date(2026, 11, 5, 11, 0, 0);
+
+    function updateCountdown() {
+      const diff = weddingDate.getTime() - Date.now();
+      const values = diff <= 0
+        ? [0, 0, 0, 0]
+        : [
+            Math.floor(diff / 86400000),
+            Math.floor((diff % 86400000) / 3600000),
+            Math.floor((diff % 3600000) / 60000),
+            Math.floor((diff % 60000) / 1000)
+          ];
+      ["days", "hours", "minutes", "seconds"].forEach((id, i) => {
+        document.getElementById(id).textContent = String(values[i]).padStart(2, "0");
+      });
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
