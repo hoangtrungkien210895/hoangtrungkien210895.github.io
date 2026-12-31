@@ -56,7 +56,11 @@
 
             <p class="invite-label">Trân trọng kính mời</p>
 
-            <p class="guest-name" data-guest>Quý khách</p>
+            <p class="guest-name" data-guest>Anh/Chị</p>
+
+            <p class="invite-label">Đến dự lễ thành hôn của hai con chúng tôi </p>
+
+
 
             <h1>
                Ngọc Diệp<br />
@@ -70,7 +74,7 @@
 
             <p>
                Niềm vui sẽ trọn vẹn hơn khi có sự hiện diện
-               của quý khách
+               của <a data-guest>Anh/Chị</a>
             </p>
 
             <a class="cta" href="#loi-moi">
@@ -95,10 +99,10 @@
 
             <p>
                <span id="invite-prefix">
-                  Chúng mình trân trọng kính mời
+                  Trân trọng cảm ơn
                </span>
 
-               <strong data-guest>Quý khách</strong>
+               <strong data-guest>Anh/Chị</strong>
 
                đến chung vui trong ngày thành hôn.
             </p>
@@ -123,7 +127,7 @@
                Save the date · NHÀ GÁI
             </div>
 
-            <h2>Ngày chung đôi</h2>
+            <h2>Ngày & Giờ </h2>
 
             <div class="details">
                <div class="big-day">24</div>
@@ -136,10 +140,10 @@
                </div>
             </div>
 
-            <p class="note">
+            <h3>
                Giờ đón khách 11 giờ 00 , Chủ Nhật ngày 24/01/2027 <br>
                
-            </p>
+            </h3>
 
             <div class="line"></div>
 
@@ -148,7 +152,7 @@
             </div>
 
             <p class="venue">
-               Trung Tâm Hội Nghị Quốc gia - Phòng 318 - Phường Từ Liêm - TP Hà Nội
+               Phòng 318 - Trung Tâm Hội Nghị Quốc gia - Phường Từ Liêm - TP Hà Nội
             </p>
 
             <a
@@ -170,7 +174,7 @@
 
             <div class="eyebrow">Our moments</div>
 
-            <h2>Khoảnh khắc của chúng mình</h2>
+            <h2>Khoảnh khắc của hạnh phúc</h2>
 
             <div class="gallery">
 
@@ -377,8 +381,27 @@
                   onclick="view(this.src)"
                   onkeydown="if(event.key==='Enter')view(this.src)"
                />
+                    <img
+                  src="images/16.webp"
+                  alt="Ảnh cưới 16"
+                  loading="lazy"
+                  tabindex="0"
+                  role="button"
+                  onclick="view(this.src)"
+                  onkeydown="if(event.key==='Enter')view(this.src)"
+               />
          
 
+<!--                
+               <img
+                  src="images/12.webp"
+                  alt="Ảnh cưới 12"
+                  loading="lazy"
+                  tabindex="0"
+                  role="button"
+                  onclick="view(this.src)"
+                  onkeydown="if(event.key==='Enter')view(this.src)"
+               /> -->
 
             </div>
 
@@ -406,10 +429,10 @@
             />
 
             <p>
-               Cảm ơn quý khách đã là một phần trong hành trình
-               yêu thương của chúng mình.<br />
+               Cảm ơn <a data-guest>Anh/Chị</a> đã là một phần trong hành trình
+               yêu thương.<br />
 
-               Sự hiện diện và lời chúc của quý khách
+               Sự hiện diện và lời chúc của <a data-guest>Anh/Chị</a>
                là món quà quý giá nhất.
             </p>
 
@@ -497,7 +520,7 @@
          .trim()
          .replace(/\s+/g, " ");
 
-      const guest = rawName.slice(0, 120) || "Quý khách";
+      const guest = rawName.slice(0, 120) || "Anh/Chị";
 
       const hasGreeting =
          /^(kính mời|trân trọng kính mời|thân mời|mời)\s/i
